@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: LuCI: jntools\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Another operation is already in progress."
+msgstr "Уже выполняется другая операция."
+
+msgid "Baud rate"
+msgstr "Скорость UART"
+
+msgid "Before flashing firmware or sending commands, make sure no other process is using the Zigbee chip’s UART port."
+msgstr "Перед прошивкой или отправкой команд убедитесь, что UART-порт Zigbee не занят другим процессом."
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Clear Zigbee data"
+msgstr "Очистить данные Zigbee"
+
+msgid "Click Continue to download and flash the firmware."
+msgstr "Нажмите «Продолжить», чтобы скачать и записать прошивку."
+
+msgid "Click Continue to flash the firmware."
+msgstr "Нажмите «Продолжить», чтобы записать прошивку."
+
+msgid "Command failed with exit code %d."
+msgstr "Не удалось выполнить команду (код ошибки %d)."
+
+msgid "Command sent."
+msgstr "Команда отправлена."
+
+msgid "Commands"
+msgstr "Команды"
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Dismiss"
+msgstr "Закрыть"
+
+msgid "Download Firmware…"
+msgstr "Скачать прошивку…"
+
+msgid "Download and flash Zigbee firmware?"
+msgstr "Скачать и записать прошивку Zigbee?"
+
+msgid "Downloading and flashing…"
+msgstr "Скачивание и запись прошивки…"
+
+msgid "Enter a valid HTTP or HTTPS firmware URL."
+msgstr "Введите корректную ссылку на прошивку (HTTP или HTTPS)."
+
+msgid "Erase PDM"
+msgstr "Очистить PDM"
+
+msgid "Erase all saved Zigbee data, including device pairings?"
+msgstr "Удалить все сохранённые данные Zigbee, включая привязки устройств?"
+
+msgid "Errors"
+msgstr "Ошибки"
+
+msgid "Firmware"
+msgstr "Прошивка"
+
+msgid "Flash Zigbee firmware?"
+msgstr "Записать прошивку Zigbee?"
+
+msgid "Flash request failed (HTTP %d)."
+msgstr "Ошибка запроса на запись прошивки (HTTP %d)."
+
+msgid "Flashing…"
+msgstr "Прошивка…"
+
+msgid "From URL"
+msgstr "По ссылке"
+
+msgid "From file"
+msgstr "Из файла"
+
+msgid "Invalid baud rate."
+msgstr "Недопустимая скорость UART."
+
+msgid "Invalid command."
+msgstr "Недопустимая команда."
+
+msgid "Invalid response from jntools."
+msgstr "Некорректный ответ от jntools."
+
+msgid "JN51XX Zigbee utility"
+msgstr "Утилита для Zigbee-чипов JN51XX"
+
+msgid "MD5"
+msgstr "MD5"
+
+msgid "Manage the JN51xx Zigbee chip"
+msgstr "Управление чипом Zigbee серии JN51xx"
+
+msgid "Restart the Zigbee chip"
+msgstr "Перезапустить чип Zigbee"
+
+msgid "SHA256"
+msgstr "SHA256"
+
+msgid "Sending %s…"
+msgstr "Отправка команды %s…"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Soft reset"
+msgstr "Перезапустить"
+
+msgid "Specify either a firmware file or a URL."
+msgstr "Укажите один источник прошивки — файл или ссылку."
+
+msgid "The %s command failed with exit code %d."
+msgstr "Не удалось выполнить команду %s (код ошибки %d)."
+
+msgid "The Zigbee chip firmware must support the selected command."
+msgstr "Прошивка чипа Zigbee должна поддерживать выбранную команду."
+
+msgid "The firmware file is empty, incomplete, or unreadable."
+msgstr "Файл прошивки пуст, загружен не полностью или не читается."
+
+msgid "Unable to capture command output."
+msgstr "Не удалось получить вывод команды."
+
+msgid "Unable to get the result."
+msgstr "Не удалось получить результат."
+
+msgid "Unable to open a temporary firmware file."
+msgstr "Не удалось открыть временный файл прошивки."
+
+msgid "Unknown operation."
+msgstr "Неизвестная операция."
+
+msgid "Upload Firmware…"
+msgstr "Загрузить прошивку…"
+
+msgid "Use firmware compatible with the installed Zigbee module."
+msgstr "Используйте прошивку, совместимую с установленным модулем Zigbee."
+
+msgid "Verify that the uploaded firmware's size and checksums match those of the original file."
+msgstr "Сверьте размер и контрольные суммы загруженной прошивки с исходным файлом."
+
+msgid "Zigbee Tools"
+msgstr "Инструменты Zigbee"
+
+msgid "Zigbee chip command"
+msgstr "Команда для чипа Zigbee"
+
+msgid "Zigbee firmware"
+msgstr "Прошивка Zigbee"
+
+msgid "[Output truncated]"
+msgstr "[Вывод сокращён]"
