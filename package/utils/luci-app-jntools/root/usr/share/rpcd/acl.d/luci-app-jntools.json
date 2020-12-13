@@ -1,0 +1,15 @@
+{
+	"luci-app-jntools": {
+		"description": "Manage the JN51xx Zigbee chip",
+		"write": {
+			"cgi-io": [ "upload" ],
+			"file": {
+				"/tmp/jntools-*.bin": [ "write" ]
+			},
+			"ubus": {
+				"file": [ "remove" ],
+				"jntools": [ "exec" ]
+			}
+		}
+	}
+}

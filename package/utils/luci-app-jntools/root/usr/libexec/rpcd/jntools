@@ -1,0 +1,25 @@
+#!/usr/bin/ucode
+// Copyright 2020 Ivan Belokobylskiy <belokobylskij@gmail.com>
+// Copyright 2026 Igor Listopad (migration to JavaScript and ucode)
+// Licensed to the public under the Apache License 2.0.
+
+'use strict';
+
+import { stdin } from 'fs';
+import { execute } from 'luci.jntools';
+
+switch (ARGV[0]) {
+case 'list':
+	printf('%J\n', {
+		exec: { command: '', baudrate: '' }
+	});
+	break;
+
+case 'call':
+	const args = json(stdin.read('all'));
+	const result = ARGV[1] == 'exec'
+		? execute(args)
+		: { code: 1, error: 'unknown_operation' };
+	printf('%J\n', result);
+	break;
+}
