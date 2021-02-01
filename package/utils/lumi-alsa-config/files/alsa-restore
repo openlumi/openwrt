@@ -1,0 +1,10 @@
+#!/bin/sh /etc/rc.common
+
+START=94
+
+boot() {
+	[ -f /etc/asound.state ] || return 0
+
+	# tfa9882audio has no UCM profile.
+	/usr/sbin/alsactl -U -f /etc/asound.state restore
+}
