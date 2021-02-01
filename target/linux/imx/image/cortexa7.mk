@@ -37,7 +37,7 @@ define Device/xiaomi_gateway-lumi
 	kmod-ledtrig-transient kmod-ledtrig-gpio \
 	kmod-i2c-core kmod-iio-core kmod-iio-vf610 \
 	kmod-hid kmod-sound-core kmod-sound-soc-imx \
-	kmod-sound-soc-tfa9882 \
+	kmod-sound-soc-tfa9882 lumi-alsa-config \
 	wpa-supplicant ca-certificates hostapd \
 	nand-utils kobs-ng
   UBOOT := xiaomi_dgnwg05lm
