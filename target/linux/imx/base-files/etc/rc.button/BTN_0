@@ -1,0 +1,19 @@
+#!/bin/sh
+
+[ "$ACTION" = "released" ] || exit 0
+
+. /lib/functions.sh
+
+case "$(board_name)" in
+aqara,zhwg11lm|\
+xiaomi,dgnwg05lm)
+	seen=${SEEN:-0}
+	if [ "$seen" -ge 8 ] && [ "$seen" -le 14 ]; then
+		exec /usr/bin/reset_wifi_config
+	elif [ "$seen" -ge 16 ] && [ "$seen" -le 25 ]; then
+		exec /usr/bin/reset_overlay
+	fi
+	;;
+esac
+
+exit 0

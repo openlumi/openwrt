@@ -1,0 +1,107 @@
+. /lib/functions.sh
+
+# Remove UCI reset bindings superseded by /etc/rc.button/BTN_0.
+remove_legacy_reset_binding() {
+	local section="$1" handler
+
+	config_get handler "$section" handler
+	case "$handler" in
+	/usr/bin/reset_wifi_config|/usr/bin/reset_overlay)
+		uci -q delete "system.$section"
+		;;
+	esac
+}
+
+# Create board-specific reset scripts.
+case "$(board_name)" in
+aqara,zhwg11lm|\
+xiaomi,dgnwg05lm)
+	cat > /usr/bin/reset_wifi_config <<'EOF'
+#!/bin/sh
+
+. /lib/functions/leds.sh
+
+rm -f /etc/config/network /etc/config/wireless
+config_generate
+wifi config
+
+# Without Ethernet ports, config_generate skips LAN.
+# Create LAN and br-lan here for the setup AP.
+uci batch <<-'UCI_NETWORK'
+	set network.br_lan='device'
+	set network.br_lan.name='br-lan'
+	set network.br_lan.type='bridge'
+	set network.br_lan.bridge_empty='1'
+
+	set network.lan='interface'
+	set network.lan.device='br-lan'
+	set network.lan.proto='static'
+	add_list network.lan.ipaddr='192.168.1.1/24'
+UCI_NETWORK
+[ -e /proc/sys/net/ipv6 ] && uci set network.lan.ip6assign='60'
+
+# Clear radio and AP disable flags to support OpenWrt 23, 24 and 25.
+uci -q delete wireless.@wifi-device[0].disabled
+uci -q delete wireless.@wifi-iface[0].disabled
+
+# Give the AP an additional MAC to keep the base MAC for the STA.
+mac1="$(ucode /usr/share/hostap/wdev.uc phy0 get_macaddr id=1)" &&
+	uci set "wireless.@wifi-iface[0].macaddr=$mac1"
+
+uci commit network
+uci commit wireless
+ubus call network restart
+
+# Support LED names from both old and new device trees.
+led_suffix=
+[ -d /sys/class/leds/red:indicator ] && led_suffix=:indicator
+
+# Blink yellow three times after resetting the network.
+led_set_attr "blue${led_suffix}" brightness 0
+for i in 1 2 3; do
+	led_set_attr "red${led_suffix}" brightness 128
+	led_set_attr "green${led_suffix}" brightness 128
+	sleep 1
+	led_set_attr "red${led_suffix}" brightness 0
+	led_set_attr "green${led_suffix}" brightness 0
+	sleep 1
+done
+EOF
+
+	cat > /usr/bin/reset_overlay <<'EOF'
+#!/bin/sh
+
+. /lib/functions/leds.sh
+
+firstboot -y || exit 1
+rm -rf /overlay/upper/.* /overlay/upper/*
+
+# Support LED names from both old and new device trees.
+led_suffix=
+[ -d /sys/class/leds/red:indicator ] && led_suffix=:indicator
+
+# Blink red three times after resetting the overlay.
+led_set_attr "green${led_suffix}" brightness 0
+led_set_attr "blue${led_suffix}" brightness 0
+for i in 1 2 3; do
+	led_set_attr "red${led_suffix}" brightness 180
+	sleep 1
+	led_set_attr "red${led_suffix}" brightness 0
+	sleep 1
+done
+
+reboot
+EOF
+	;;
+*)
+	exit 0
+	;;
+esac
+
+chmod +x /usr/bin/reset_wifi_config /usr/bin/reset_overlay
+
+config_load system
+config_foreach remove_legacy_reset_binding button
+uci commit system
+
+exit 0
