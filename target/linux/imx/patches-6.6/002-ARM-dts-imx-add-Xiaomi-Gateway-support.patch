@@ -1,0 +1,39 @@
+Xiaomi DGNWG05LM is a wall-mounted zigbee-to-internet gateway.
+Device specifications:
+* SoC: Freescale iMX6ULL
+* RAM: 256MiB
+* Flash: 256MiB NAND flash
+* Wireless 2.4GHz (RTL8723BS): b/g/n
+* Bluetooth 4.2 integrated in RTL8723BS
+* Zigbee Chip: NXP jn5169
+* Ring of RGB leds
+* BTN0 button
+* Sound chip TFA9882 + speaker
+
+Tested on: Xiaomi Gateway DGNWG05LM
+
+Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
+
+--- a/arch/arm/boot/dts/nxp/imx/Makefile
++++ b/arch/arm/boot/dts/nxp/imx/Makefile
+@@ -672,6 +672,7 @@ dtb-$(CONFIG_SOC_IMX6UL) += \
+ 	imx6ul-tx6ul-0011.dtb \
+ 	imx6ul-tx6ul-mainboard.dtb \
+ 	imx6ull-14x14-evk.dtb \
++	imx6ull-xiaomi-dgnwg05lm.dtb \
+ 	imx6ull-colibri-aster.dtb \
+ 	imx6ull-colibri-emmc-aster.dtb \
+ 	imx6ull-colibri-emmc-eval-v3.dtb \
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ull-xiaomi-dgnwg05lm.dts
+@@ -0,0 +1,10 @@
++// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
++
++/dts-v1/;
++
++#include "imx6ull-lumi-lm16-igw.dtsi"
++
++/ {
++	model = "Xiaomi Gateway DGNWG05LM";
++	compatible = "xiaomi,dgnwg05lm", "lumi,lm16-igw", "fsl,imx6ull";
++};
