@@ -6,7 +6,8 @@
 
 case "$(board_name)" in
 aqara,zhwg11lm|\
-xiaomi,dgnwg05lm)
+xiaomi,dgnwg05lm|\
+geniatech,gtw360)
 	seen=${SEEN:-0}
 	if [ "$seen" -ge 8 ] && [ "$seen" -le 14 ]; then
 		exec /usr/bin/reset_wifi_config
