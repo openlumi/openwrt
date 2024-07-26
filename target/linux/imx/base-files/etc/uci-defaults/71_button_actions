@@ -108,6 +108,76 @@ xiaomi,dgnwg05lm)
 	reboot
 	EOF
 	;;
+geniatech,gtw360)
+	cat > /usr/bin/reset_wifi_config <<-'EOF'
+	#!/bin/sh
+
+	# Older device trees name LEDs "red", newer ones "red:indicator".
+	led_brightness() {
+		if [ -d "/sys/class/leds/$1:indicator" ]; then
+			echo "/sys/class/leds/$1:indicator/brightness"
+		else
+			echo "/sys/class/leds/$1/brightness"
+		fi
+	}
+
+	amber_led="$(led_brightness amber)"
+
+	rm -f /etc/config/network /etc/config/wireless
+	config_generate
+	wifi config
+
+	uci set network.wwan='interface'
+	uci set network.wwan.proto='dhcp'
+
+	# Clear radio and AP disable flags to support OpenWrt 23, 24 and 25.
+	uci -q delete wireless.@wifi-device[0].disabled
+	uci -q delete wireless.@wifi-iface[0].disabled
+
+	uci set wireless.@wifi-device[0].channel='1'
+	uci set wireless.@wifi-device[0].band='2g'
+	uci set wireless.@wifi-device[0].country='US'
+	uci delete wireless.@wifi-device[0].htmode
+
+	uci commit network
+	uci commit wireless
+	ubus call network restart
+
+	for i in 1 2 3; do
+		echo 100 > "$amber_led"
+		sleep 1
+		echo 0 > "$amber_led"
+		sleep 1
+	done
+	EOF
+
+	cat > /usr/bin/reset_overlay <<-'EOF'
+	#!/bin/sh
+
+	# Older device trees name LEDs "red", newer ones "red:indicator".
+	led_brightness() {
+		if [ -d "/sys/class/leds/$1:indicator" ]; then
+			echo "/sys/class/leds/$1:indicator/brightness"
+		else
+			echo "/sys/class/leds/$1/brightness"
+		fi
+	}
+
+	blue_led="$(led_brightness blue)"
+
+	firstboot -y || exit 1
+	rm -rf /overlay/upper/.* /overlay/upper/*
+
+	for i in 1 2 3; do
+		echo 100 > "$blue_led"
+		sleep 1
+		echo 0 > "$blue_led"
+		sleep 1
+	done
+
+	reboot
+	EOF
+	;;
 *)
 	exit 0
 	;;
