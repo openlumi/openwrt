@@ -32,6 +32,23 @@ xiaomi,dgnwg05lm)
 		uci commit wireless && uci commit network
 	}
 	;;
+geniatech,gtw360)
+	# Preserve the user's network settings after the initial setup.
+	uci -q get system.@system[0].network_initialized >/dev/null || {
+		# Clear radio and AP disable flags to support OpenWrt 23, 24 and 25.
+		uci -q delete wireless.@wifi-device[0].disabled
+		uci -q delete wireless.@wifi-iface[0].disabled
+
+		# OpenWrt prefers 5 GHz when both 2.4 GHz and 5 GHz are available.
+		uci set wireless.@wifi-device[0].band='2g'
+		uci set wireless.@wifi-device[0].channel='1'
+		uci set wireless.@wifi-device[0].htmode='HT20'
+		uci commit wireless
+
+		uci set system.@system[0].network_initialized='1'
+		uci commit system
+	}
+	;;
 esac
 
 exit 0
