@@ -1,0 +1,155 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:13
+msgid "Another operation is already in progress."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:112
+msgid ""
+"Before flashing firmware, make sure no other process is using the Zigbee "
+"chip’s UART port."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:43
+msgid "Cancel"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:83
+msgid "Click Continue to download and flash the firmware."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:96
+msgid "Click Continue to flash the firmware."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:48
+msgid "Continue"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:59
+msgid "Dismiss"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:136
+msgid "Download Firmware…"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:81
+msgid "Download and flash Zigbee firmware?"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:84
+msgid "Downloading and flashing…"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:17
+msgid "Enter a valid HTTP or HTTPS firmware URL."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:114
+msgid "Firmware"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:71
+msgid "Firmware uploaded."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:92
+msgid "Flash Zigbee firmware?"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:30
+msgid "Flash request failed (HTTP %d)."
+msgstr ""
+
+#: package/utils/luci-app-smptools/root/usr/share/rpcd/acl.d/luci-app-smptools.json:3
+msgid "Flash the nRF52840 Zigbee chip"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:72
+msgid "Flashing failed (exit code %d)."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:104
+msgid "Flashing…"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:117
+msgid "From URL"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:140
+msgid "From file"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:68
+msgid "Invalid response from smptools."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:101
+msgid "MD5"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:102
+msgid "SHA256"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:100
+msgid "Size"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:16
+msgid "Specify either a firmware file or a URL."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:15
+msgid "The firmware file is empty, incomplete, or unreadable."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:18
+msgid "Unable to capture command output."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:14
+msgid "Unable to download the firmware."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:76
+msgid "Unable to get the result."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:19
+msgid "Unable to open a temporary firmware file."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:142
+msgid "Upload Firmware…"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:114
+msgid "Use firmware compatible with the installed Zigbee module."
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:94
+msgid ""
+"Verify that the uploaded firmware's size and checksums match those of the "
+"original file."
+msgstr ""
+
+#: package/utils/luci-app-smptools/root/usr/share/luci/menu.d/luci-app-smptools.json:3
+msgid "Zigbee Tools"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:53
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:64
+msgid "Zigbee firmware"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:55
+msgid "[Output truncated]"
+msgstr ""
+
+#: package/utils/luci-app-smptools/htdocs/luci-static/resources/view/smptools.js:111
+msgid "nRF52840 Zigbee utility"
+msgstr ""
