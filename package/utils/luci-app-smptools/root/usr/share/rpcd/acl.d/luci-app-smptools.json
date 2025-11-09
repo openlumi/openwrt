@@ -1,0 +1,14 @@
+{
+	"luci-app-smptools": {
+		"description": "Flash the nRF52840 Zigbee chip",
+		"write": {
+			"cgi-io": [ "upload" ],
+			"file": {
+				"/tmp/smptools-*.bin": [ "write" ]
+			},
+			"ubus": {
+				"file": [ "remove" ]
+			}
+		}
+	}
+}
