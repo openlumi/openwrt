@@ -1,0 +1,24 @@
+{
+	"admin/system/smptools": {
+		"title": "Zigbee Tools",
+		"order": 65,
+		"action": {
+			"type": "view",
+			"path": "smptools"
+		},
+		"depends": {
+			"acl": [ "luci-app-smptools" ]
+		}
+	},
+	"admin/system/smptools/flash": {
+		"action": {
+			"type": "function",
+			"module": "luci.controller.smptools",
+			"function": "action_flash",
+			"post": true
+		},
+		"depends": {
+			"acl": [ "luci-app-smptools" ]
+		}
+	}
+}
