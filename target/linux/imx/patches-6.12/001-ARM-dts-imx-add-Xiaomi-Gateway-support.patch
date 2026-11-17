@@ -26,7 +26,7 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
  dtb-$(CONFIG_SOC_IMX7D) += \
 --- /dev/null
 +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-xiaomi-lumi.dtsi
-@@ -0,0 +1,348 @@
+@@ -0,0 +1,339 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 +
 +/dts-v1/;
@@ -111,8 +111,6 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
 +	tfa9882: tfa9882 {
 +		#sound-dai-cells = <0>;
 +		compatible = "fsl,tfa9882";
-+		clocks = <&clks IMX6UL_CLK_SAI1>;
-+		clock-names = "mclk";
 +	};
 +
 +	sound-tfa9882 {
@@ -121,12 +119,8 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
 +		simple-audio-card,format = "i2s";
 +		simple-audio-card,frame-master = <&cpudai>;
 +		simple-audio-card,bitclock-master = <&cpudai>;
-+		simple-audio-card,widgets =
-+			"Line", "Left Line Out Jack",
-+			"Line", "Right Line Out Jack";
-+		simple-audio-card,routing =
-+			"Left Line Out Jack", "LINEVOUTL",
-+			"Right Line Out Jack", "LINEVOUTR";
++		simple-audio-card,widgets = "Speaker", "Speaker";
++		simple-audio-card,routing = "Speaker", "OUT";
 +
 +		cpudai: simple-audio-card,cpu {
 +			sound-dai = <&sai1>;
@@ -136,8 +130,6 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
 +
 +		simple-audio-card,codec {
 +			sound-dai = <&tfa9882>;
-+			clocks = <&clks IMX6UL_CLK_SAI1>;
-+			clock-names = "mclk";
 +		};
 +	};
 +};
@@ -149,7 +141,6 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
 +			<&clks IMX6UL_CLK_SAI1>;
 +	assigned-clock-parents = <&clks IMX6UL_CLK_PLL4_AUDIO_DIV>;
 +	assigned-clock-rates = <0>, <12288000>;
-+	fsl,sai-mclk-direction-output;
 +	status = "okay";
 +};
 +
