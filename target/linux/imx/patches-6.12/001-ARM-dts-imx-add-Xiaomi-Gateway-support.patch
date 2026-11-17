@@ -26,7 +26,7 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
  dtb-$(CONFIG_SOC_IMX7D) += \
 --- /dev/null
 +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-xiaomi-lumi.dtsi
-@@ -0,0 +1,346 @@
+@@ -0,0 +1,348 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 +
 +/dts-v1/;
@@ -175,6 +175,8 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
 +&uart2 {
 +	pinctrl-names = "default";
 +	pinctrl-0 = <&pinctrl_uart2>;
++	dmas = <&sdma 27 4 0>, <&sdma 28 4 0>;
++	dma-names = "rx", "tx";
 +	status = "okay";
 +};
 +
