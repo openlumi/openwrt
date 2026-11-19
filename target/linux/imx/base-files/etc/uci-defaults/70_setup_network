@@ -44,25 +44,31 @@ xiaomi,dgnwg05lm)
 	}
 	;;
 geniatech,gtw360)
-	# create wwan zone as it is the default for scanned networks
-	uci set network.wwan='interface'
-	uci set network.wwan.proto='dhcp'
-	uci commit network
+	# Preserve the user's network settings after the initial setup.
+	uci -q get system.@system[0].network_initialized >/dev/null || {
+		# create wwan zone as it is the default for scanned networks
+		uci set network.wwan='interface'
+		uci set network.wwan.proto='dhcp'
+		uci commit network
 
-	# and add wwan to wan zone in firewall
-	config_load firewall
-	config_foreach add_wwan_to_wan zone
-	uci commit firewall
+		# and add wwan to wan zone in firewall
+		config_load firewall
+		config_foreach add_wwan_to_wan zone
+		uci commit firewall
 
-	# Clear radio and AP disable flags to support OpenWrt 23, 24 and 25.
-	uci -q delete wireless.@wifi-device[0].disabled
-	uci -q delete wireless.@wifi-iface[0].disabled
+		# Clear radio and AP disable flags to support OpenWrt 23, 24 and 25.
+		uci -q delete wireless.@wifi-device[0].disabled
+		uci -q delete wireless.@wifi-iface[0].disabled
 
-	uci set wireless.@wifi-device[0].channel='1'
-	uci set wireless.@wifi-device[0].band='2g'
-	uci set wireless.@wifi-device[0].country='US'
-	uci delete wireless.@wifi-device[0].htmode
-	uci commit wireless
+		uci set wireless.@wifi-device[0].channel='1'
+		uci set wireless.@wifi-device[0].band='2g'
+		uci set wireless.@wifi-device[0].country='US'
+		uci delete wireless.@wifi-device[0].htmode
+		uci commit wireless
+
+		uci set system.@system[0].network_initialized='1'
+		uci commit system
+	}
 	;;
 esac
 
