@@ -26,7 +26,7 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
  dtb-$(CONFIG_SOC_IMX7D) += \
 --- /dev/null
 +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-xiaomi-lumi.dtsi
-@@ -0,0 +1,339 @@
+@@ -0,0 +1,340 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 +
 +/dts-v1/;
@@ -179,6 +179,7 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
 +};
 +
 +&usbotg1 {
++	disable-over-current;
 +	dr_mode = "host";
 +	status = "okay";
 +};
