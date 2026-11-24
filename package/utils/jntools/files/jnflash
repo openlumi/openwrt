@@ -25,6 +25,11 @@ fi
 FIRMWARE="$1"
 shift
 
+if [ "$1" = '--erasepdm' ]
+then
+    set -- --eraseeeprom
+fi
+
 # Put JN51xx MISO pin to low
 MISO_PIN=40
 if [ ! -f "/sys/class/gpio/gpio$MISO_PIN/direction" ]
