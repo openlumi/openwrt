@@ -459,7 +459,7 @@ int main(int argc, char *argv[])
     if ( ret == 0 && iVerbosity > 0) {
         printf("Success!\n");
     }
-    return 0;
+    return ret;
 }
 
 
