@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 LUCI_TITLE:=JN516X zigbee tools LuCI interface
-LUCI_DEPENDS:=+jntools +libustream-mbedtls
+LUCI_DEPENDS:=+luci-base +jntools +flock +uclient-fetch +ca-bundle
 LUCI_PKGARCH:=all
 LUCI_DESCRIPTION:=Provides a webadmin for jntools.
 
