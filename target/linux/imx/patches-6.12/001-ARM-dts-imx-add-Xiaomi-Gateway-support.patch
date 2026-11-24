@@ -26,7 +26,7 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
  dtb-$(CONFIG_SOC_IMX7D) += \
 --- /dev/null
 +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-xiaomi-lumi.dtsi
-@@ -0,0 +1,340 @@
+@@ -0,0 +1,326 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 +
 +/dts-v1/;
@@ -45,13 +45,6 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
 +	memory@80000000 {
 +		device_type = "memory";
 +		reg = <0x80000000 0x10000000>;
-+	};
-+
-+	wifi_pwrseq: wifi_pwrseq {
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_wifi>;
-+		compatible = "mmc-pwrseq-simple";
-+		reset-gpios = <&gpio5 1 GPIO_ACTIVE_LOW>;
 +	};
 +
 +	reg_vref_adc: regulator-vref-adc {
@@ -218,12 +211,6 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
 +		>;
 + 	};
 +
-+	pinctrl_wifi: wifigrp {
-+		fsl,pins = <
-+			MX6UL_PAD_SNVS_TAMPER1__GPIO5_IO01 0x03029
-+		>;
-+	};
-+
 +	pinctrl_i2c1: i2c1grp {
 +		fsl,pins = <
 +			MX6UL_PAD_UART4_TX_DATA__I2C1_SCL 0x4001b8b0
@@ -334,7 +321,6 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
 +	vmmc-supply = <&reg_wifi_3v3>;
 +	non-removable;
 +	pm-ignore-notify;
-+	mmc-pwrseq = <&wifi_pwrseq>;
 +	cap-power-off-card;
 +	status = "okay";
 +
