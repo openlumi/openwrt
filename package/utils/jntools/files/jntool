@@ -4,37 +4,19 @@ PORT="${PORT:-/dev/ttymxc1}"
 BAUDRATE="${BAUDRATE:-115200}"
 
 if [ "$#" -lt 1 ]; then
-    echo -e "Usage:\n\t$0 <command>"
-    echo
+    printf 'Usage:\n\t%s <command>\n\n' "$0"
     echo "Available commands are: soft_reset, erase_pdm"
     exit 1
 fi
 
-soft_reset() {
-    echo "Doing soft reset..."
-    printf '\x01\x02\x10\x11\x02\x10\x02\x10\x11\x03' > $PORT
-}
-
-erase_pdm() {
-    echo "Erasing PDM..."
-    printf '\x01\x02\x10\x12\x02\x10\x02\x10\x12\x03' > $PORT
-}
-
-original_settings="$(stty -g -F $PORT)"
-stty -F "$PORT" raw $BAUDRATE
-
-# Kill background process and restore terminal when this shell exits
-trap 'set +e; kill "$bgPid"; stty "$original_settings" -F $PORT' EXIT
-hexdump -v -C $PORT & bgPid=$!
-
-sleep 1
-
 case "$1" in
-    "soft_reset")
-        soft_reset
+    soft_reset)
+        message="Doing soft reset..."
+        frame='\x01\x02\x10\x11\x02\x10\x02\x10\x11\x03'
         ;;
-    "erase_pdm")
-        erase_pdm
+    erase_pdm)
+        message="Erasing PDM..."
+        frame='\x01\x02\x10\x12\x02\x10\x02\x10\x12\x03'
         ;;
     *)
         echo "Invalid action. Valid actions are: soft_reset, erase_pdm"
@@ -42,4 +24,23 @@ case "$1" in
         ;;
 esac
 
+cleanup() {
+    if [ -n "$reader_pid" ]; then
+        kill "$reader_pid" 2>/dev/null || :
+        wait "$reader_pid" 2>/dev/null || :
+    fi
+    stty -F "$PORT" "$original_settings" || exit 1
+}
+
+original_settings=$(stty -F "$PORT" -g) || exit 1
+reader_pid=
+trap cleanup EXIT
+
+stty -F "$PORT" raw "$BAUDRATE" || exit 1
+hexdump -v -C "$PORT" &
+reader_pid=$!
+sleep 1
+
+echo "$message"
+printf '%b' "$frame" > "$PORT" || exit 1
 sleep 1
