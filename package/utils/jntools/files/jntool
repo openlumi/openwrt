@@ -6,7 +6,7 @@ BAUDRATE="${BAUDRATE:-115200}"
 if [ "$#" -lt 1 ]; then
     echo -e "Usage:\n\t$0 <command>"
     echo
-    echo "Available commands are: soft_reset, erase_pdm, router_mode"
+    echo "Available commands are: soft_reset, erase_pdm"
     exit 1
 fi
 
@@ -18,19 +18,6 @@ soft_reset() {
 erase_pdm() {
     echo "Erasing PDM..."
     printf '\x01\x02\x10\x12\x02\x10\x02\x10\x12\x03' > $PORT
-}
-
-router_mode() {
-    erase_pdm
-    sleep 1
-    # set device type = router
-    echo "set device type = router"
-    #printf '\x01\x02\x10\x23\x02\x10\x02\x11\x23\x02\x11\x03' > $PORT
-    printf '\x01\x02\x10\x23\x02\x10\x02\x11\x20\x02\x12\x03' > $PORT
-    sleep 1
-    # start network scan
-    echo "Starting network scan"
-    printf '\x01\x02\x10\x25\x02\x10\x02\x10\x25\x03' > $PORT
 }
 
 original_settings="$(stty -g -F $PORT)"
@@ -49,11 +36,8 @@ case "$1" in
     "erase_pdm")
         erase_pdm
         ;;
-    "router_mode")
-        router_mode
-        ;;
     *)
-        echo "Invalid action. Valid actions are: soft_reset, erase_pdm, router_mode"
+        echo "Invalid action. Valid actions are: soft_reset, erase_pdm"
         exit 1
         ;;
 esac
