@@ -1,0 +1,213 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:14
+msgid "Another operation is already in progress."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:191
+msgid "Baud rate"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:152
+msgid ""
+"Before flashing firmware or sending commands, make sure no other process is "
+"using the Zigbee chip’s UART port."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:56
+msgid "Cancel"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:202
+msgid "Clear Zigbee data"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:110
+msgid "Click Continue to download and flash the firmware."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:125
+msgid "Click Continue to flash the firmware."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:91
+msgid "Command failed with exit code %d."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:93
+msgid "Command sent."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:188
+msgid "Commands"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:111
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:133
+msgid "Continue"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:76
+msgid "Dismiss"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:178
+msgid "Download Firmware…"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:107
+msgid "Download and flash Zigbee firmware?"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:113
+msgid "Downloading and flashing…"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:19
+msgid "Enter a valid HTTP or HTTPS firmware URL."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:204
+msgid "Erase PDM"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:140
+msgid "Erase all saved Zigbee data, including device pairings?"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:72
+msgid "Errors"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:156
+msgid "Firmware"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:120
+msgid "Flash Zigbee firmware?"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:40
+msgid "Flash request failed (HTTP %d)."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:134
+msgid "Flashing…"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:158
+msgid "From URL"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:182
+msgid "From file"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:15
+msgid "Invalid baud rate."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:16
+msgid "Invalid command."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:86
+msgid "Invalid response from jntools."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:151
+msgid "JN51XX Zigbee utility"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:130
+msgid "MD5"
+msgstr ""
+
+#: package/utils/luci-app-jntools/root/usr/share/rpcd/acl.d/luci-app-jntools.json:3
+msgid "Manage the JN51xx Zigbee chip"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:196
+msgid "Restart the Zigbee chip"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:131
+msgid "SHA256"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:81
+msgid "Sending %s…"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:129
+msgid "Size"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:198
+msgid "Soft reset"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:18
+msgid "Specify either a firmware file or a URL."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:90
+msgid "The %s command failed with exit code %d."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:189
+msgid "The Zigbee chip firmware must support the selected command."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:17
+msgid "The firmware file is empty, incomplete, or unreadable."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:20
+msgid "Unable to capture command output."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:102
+msgid "Unable to get the result."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:21
+msgid "Unable to open a temporary firmware file."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:22
+msgid "Unknown operation."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:184
+msgid "Upload Firmware…"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:156
+msgid "Use firmware compatible with the installed Zigbee module."
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:123
+msgid ""
+"Verify that the uploaded firmware's size and checksums match those of the "
+"original file."
+msgstr ""
+
+#: package/utils/luci-app-jntools/root/usr/share/luci/menu.d/luci-app-jntools.json:3
+msgid "Zigbee Tools"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:143
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:199
+msgid "Zigbee chip command"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:112
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:133
+msgid "Zigbee firmware"
+msgstr ""
+
+#: package/utils/luci-app-jntools/htdocs/luci-static/resources/view/jntools.js:67
+msgid "[Output truncated]"
+msgstr ""
