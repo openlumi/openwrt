@@ -19,6 +19,8 @@ xiaomi,dgnwg05lm)
 	cat > /usr/bin/reset_wifi_config <<-'EOF'
 	#!/bin/sh
 
+	. /lib/functions/leds.sh
+
 	rm -f /etc/config/network /etc/config/wireless
 	config_generate
 	wifi config
@@ -55,19 +57,21 @@ xiaomi,dgnwg05lm)
 	[ -d /sys/class/leds/red:indicator ] && led_suffix=:indicator
 
 	# Blink yellow three times after resetting the network.
-	echo 0 > "/sys/class/leds/blue${led_suffix}/brightness"
+	led_set_attr "blue${led_suffix}" brightness 0
 	for i in 1 2 3; do
-		echo 128 > "/sys/class/leds/red${led_suffix}/brightness"
-		echo 128 > "/sys/class/leds/green${led_suffix}/brightness"
+		led_set_attr "red${led_suffix}" brightness 128
+		led_set_attr "green${led_suffix}" brightness 128
 		sleep 1
-		echo 0 > "/sys/class/leds/red${led_suffix}/brightness"
-		echo 0 > "/sys/class/leds/green${led_suffix}/brightness"
+		led_set_attr "red${led_suffix}" brightness 0
+		led_set_attr "green${led_suffix}" brightness 0
 		sleep 1
 	done
 	EOF
 
 	cat > /usr/bin/reset_overlay <<-'EOF'
 	#!/bin/sh
+
+	. /lib/functions/leds.sh
 
 	firstboot -y || exit 1
 	rm -rf /overlay/upper/.* /overlay/upper/*
@@ -77,12 +81,12 @@ xiaomi,dgnwg05lm)
 	[ -d /sys/class/leds/red:indicator ] && led_suffix=:indicator
 
 	# Blink red three times after resetting the overlay.
-	echo 0 > "/sys/class/leds/green${led_suffix}/brightness"
-	echo 0 > "/sys/class/leds/blue${led_suffix}/brightness"
+	led_set_attr "green${led_suffix}" brightness 0
+	led_set_attr "blue${led_suffix}" brightness 0
 	for i in 1 2 3; do
-		echo 180 > "/sys/class/leds/red${led_suffix}/brightness"
+		led_set_attr "red${led_suffix}" brightness 180
 		sleep 1
-		echo 0 > "/sys/class/leds/red${led_suffix}/brightness"
+		led_set_attr "red${led_suffix}" brightness 0
 		sleep 1
 	done
 
@@ -92,6 +96,8 @@ xiaomi,dgnwg05lm)
 geniatech,gtw360)
 	cat > /usr/bin/reset_wifi_config <<-'EOF'
 	#!/bin/sh
+
+	. /lib/functions/leds.sh
 
 	rm -f /etc/config/network /etc/config/wireless
 	config_generate
@@ -110,9 +116,9 @@ geniatech,gtw360)
 	ubus call network restart
 
 	for i in 1 2 3; do
-		echo 100 > "/sys/class/leds/amber:indicator/brightness"
+		led_set_attr amber:indicator brightness 100
 		sleep 1
-		echo 0 > "/sys/class/leds/amber:indicator/brightness"
+		led_set_attr amber:indicator brightness 0
 		sleep 1
 	done
 	EOF
@@ -120,13 +126,15 @@ geniatech,gtw360)
 	cat > /usr/bin/reset_overlay <<-'EOF'
 	#!/bin/sh
 
+	. /lib/functions/leds.sh
+
 	firstboot -y || exit 1
 	rm -rf /overlay/upper/.* /overlay/upper/*
 
 	for i in 1 2 3; do
-		echo 100 > "/sys/class/leds/blue:indicator/brightness"
+		led_set_attr blue:indicator brightness 100
 		sleep 1
-		echo 0 > "/sys/class/leds/blue:indicator/brightness"
+		led_set_attr blue:indicator brightness 0
 		sleep 1
 	done
 
