@@ -19,19 +19,6 @@ xiaomi,dgnwg05lm)
 	cat > /usr/bin/reset_wifi_config <<-'EOF'
 	#!/bin/sh
 
-	# Older device trees name LEDs "red", newer ones "red:indicator".
-	led_brightness() {
-		if [ -d "/sys/class/leds/$1:indicator" ]; then
-			echo "/sys/class/leds/$1:indicator/brightness"
-		else
-			echo "/sys/class/leds/$1/brightness"
-		fi
-	}
-
-	blue_led="$(led_brightness blue)"
-	red_led="$(led_brightness red)"
-	green_led="$(led_brightness green)"
-
 	rm -f /etc/config/network /etc/config/wireless
 	config_generate
 	wifi config
@@ -63,14 +50,18 @@ xiaomi,dgnwg05lm)
 	uci commit wireless
 	ubus call network restart
 
+	# Support LED names from both old and new device trees.
+	led_suffix=
+	[ -d /sys/class/leds/red:indicator ] && led_suffix=:indicator
+
 	# Blink yellow three times after resetting the network.
-	echo 0 > "$blue_led"
+	echo 0 > "/sys/class/leds/blue${led_suffix}/brightness"
 	for i in 1 2 3; do
-		echo 128 > "$red_led"
-		echo 128 > "$green_led"
+		echo 128 > "/sys/class/leds/red${led_suffix}/brightness"
+		echo 128 > "/sys/class/leds/green${led_suffix}/brightness"
 		sleep 1
-		echo 0 > "$red_led"
-		echo 0 > "$green_led"
+		echo 0 > "/sys/class/leds/red${led_suffix}/brightness"
+		echo 0 > "/sys/class/leds/green${led_suffix}/brightness"
 		sleep 1
 	done
 	EOF
@@ -78,29 +69,20 @@ xiaomi,dgnwg05lm)
 	cat > /usr/bin/reset_overlay <<-'EOF'
 	#!/bin/sh
 
-	# Older device trees name LEDs "red", newer ones "red:indicator".
-	led_brightness() {
-		if [ -d "/sys/class/leds/$1:indicator" ]; then
-			echo "/sys/class/leds/$1:indicator/brightness"
-		else
-			echo "/sys/class/leds/$1/brightness"
-		fi
-	}
-
-	blue_led="$(led_brightness blue)"
-	red_led="$(led_brightness red)"
-	green_led="$(led_brightness green)"
-
 	firstboot -y || exit 1
 	rm -rf /overlay/upper/.* /overlay/upper/*
 
+	# Support LED names from both old and new device trees.
+	led_suffix=
+	[ -d /sys/class/leds/red:indicator ] && led_suffix=:indicator
+
 	# Blink red three times after resetting the overlay.
-	echo 0 > "$green_led"
-	echo 0 > "$blue_led"
+	echo 0 > "/sys/class/leds/green${led_suffix}/brightness"
+	echo 0 > "/sys/class/leds/blue${led_suffix}/brightness"
 	for i in 1 2 3; do
-		echo 180 > "$red_led"
+		echo 180 > "/sys/class/leds/red${led_suffix}/brightness"
 		sleep 1
-		echo 0 > "$red_led"
+		echo 0 > "/sys/class/leds/red${led_suffix}/brightness"
 		sleep 1
 	done
 
@@ -110,17 +92,6 @@ xiaomi,dgnwg05lm)
 geniatech,gtw360)
 	cat > /usr/bin/reset_wifi_config <<-'EOF'
 	#!/bin/sh
-
-	# Older device trees name LEDs "red", newer ones "red:indicator".
-	led_brightness() {
-		if [ -d "/sys/class/leds/$1:indicator" ]; then
-			echo "/sys/class/leds/$1:indicator/brightness"
-		else
-			echo "/sys/class/leds/$1/brightness"
-		fi
-	}
-
-	amber_led="$(led_brightness amber)"
 
 	rm -f /etc/config/network /etc/config/wireless
 	config_generate
@@ -139,9 +110,9 @@ geniatech,gtw360)
 	ubus call network restart
 
 	for i in 1 2 3; do
-		echo 100 > "$amber_led"
+		echo 100 > "/sys/class/leds/amber:indicator/brightness"
 		sleep 1
-		echo 0 > "$amber_led"
+		echo 0 > "/sys/class/leds/amber:indicator/brightness"
 		sleep 1
 	done
 	EOF
@@ -149,24 +120,13 @@ geniatech,gtw360)
 	cat > /usr/bin/reset_overlay <<-'EOF'
 	#!/bin/sh
 
-	# Older device trees name LEDs "red", newer ones "red:indicator".
-	led_brightness() {
-		if [ -d "/sys/class/leds/$1:indicator" ]; then
-			echo "/sys/class/leds/$1:indicator/brightness"
-		else
-			echo "/sys/class/leds/$1/brightness"
-		fi
-	}
-
-	blue_led="$(led_brightness blue)"
-
 	firstboot -y || exit 1
 	rm -rf /overlay/upper/.* /overlay/upper/*
 
 	for i in 1 2 3; do
-		echo 100 > "$blue_led"
+		echo 100 > "/sys/class/leds/blue:indicator/brightness"
 		sleep 1
-		echo 0 > "$blue_led"
+		echo 0 > "/sys/class/leds/blue:indicator/brightness"
 		sleep 1
 	done
 
