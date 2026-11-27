@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 LUCI_TITLE:=NRF52840 zigbee tools LuCI interface
-LUCI_DEPENDS:=+cmcumgr +libustream-mbedtls
+LUCI_DEPENDS:=+luci-base +cmcumgr +flock +uclient-fetch +ca-bundle
 LUCI_PKGARCH:=all
 LUCI_DESCRIPTION:=Provides a webadmin for cmcumgr.
 
