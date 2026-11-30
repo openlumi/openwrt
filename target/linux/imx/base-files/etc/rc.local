@@ -8,8 +8,4 @@ if [ -e /sys/bus/platform/drivers/imx_busfreq/soc\:busfreq ]; then
   echo 0 > /sys/bus/platform/drivers/imx_busfreq/soc\:busfreq/enable
 fi
 
-if [ -f /etc/asound.state -a -x /usr/sbin/alsactl ]; then
-  /usr/sbin/alsactl -f /etc/asound.state restore
-fi
-
 exit 0
