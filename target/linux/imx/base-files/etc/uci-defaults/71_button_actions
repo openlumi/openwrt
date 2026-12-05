@@ -127,20 +127,16 @@ geniatech,gtw360)
 	config_generate
 	wifi config
 
-	uci set network.wwan='interface'
-	uci set network.wwan.proto='dhcp'
-
 	# Clear radio and AP disable flags to support OpenWrt 23, 24 and 25.
 	uci -q delete wireless.@wifi-device[0].disabled
 	uci -q delete wireless.@wifi-iface[0].disabled
 
-	uci set wireless.@wifi-device[0].channel='1'
+	# OpenWrt prefers 5 GHz when both 2.4 GHz and 5 GHz are available.
 	uci set wireless.@wifi-device[0].band='2g'
-	uci set wireless.@wifi-device[0].country='US'
-	uci delete wireless.@wifi-device[0].htmode
-
-	uci commit network
+	uci set wireless.@wifi-device[0].channel='1'
+	uci set wireless.@wifi-device[0].htmode='HT20'
 	uci commit wireless
+
 	ubus call network restart
 
 	for i in 1 2 3; do
