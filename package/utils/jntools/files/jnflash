@@ -25,6 +25,11 @@ fi
 FIRMWARE="$1"
 shift
 
+if [ "$1" = '--erasepdm' ]
+then
+    set -- --eraseeeprom
+fi
+
 # Put JN51xx MISO pin to low
 MISO_PIN=40
 if [ ! -f "/sys/class/gpio/gpio$MISO_PIN/direction" ]
@@ -56,13 +61,21 @@ result=$?
 
 sleep 1
 
+restore_failed=0
+
 # Put JN51xx MISO pin to High
-echo 1 > /sys/class/gpio/gpio$MISO_PIN/value
+echo 1 > "/sys/class/gpio/gpio$MISO_PIN/value" || restore_failed=1
 sleep 1
 # Now reset JN51xx to put in running mode
-echo 0 > /sys/class/gpio/gpio$RESET_PIN_MK/value
+echo 0 > "/sys/class/gpio/gpio$RESET_PIN_MK/value" || restore_failed=1
 sleep 1
-echo 1 > /sys/class/gpio/gpio$RESET_PIN_MK/value
+echo 1 > "/sys/class/gpio/gpio$RESET_PIN_MK/value" || restore_failed=1
 sleep 1
 
-exit 0
+if [ "$restore_failed" -ne 0 ]
+then
+    echo "Error: Failed to return the Zigbee chip to running mode" >&2
+    [ "$result" -ne 0 ] || result=1
+fi
+
+exit "$result"
