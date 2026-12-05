@@ -30,9 +30,9 @@ Signed-off-by: Ivan Belokobylskiy <belokobylskij@gmail.com>
 +
 +/dts-v1/;
 +
-+#include "imx6ull-xiaomi-lumi.dtsi"
++#include "imx6ull-lumi-lm16-igw.dtsi"
 +
 +/ {
 +	model = "Aqara Gateway ZHWG11LM";
-+	compatible = "aqara,zhwg11lm", "xiaomi,gateway-lumi", "fsl,imx6ull";
++	compatible = "aqara,zhwg11lm", "lumi,lm16-igw", "fsl,imx6ull";
 +};
