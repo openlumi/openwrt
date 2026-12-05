@@ -1,0 +1,120 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: LuCI: smptools\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Another operation is already in progress."
+msgstr "Уже выполняется другая операция."
+
+msgid "Before flashing firmware, make sure no other process is using the Zigbee chip’s UART port."
+msgstr "Перед прошивкой убедитесь, что UART-порт Zigbee не занят другим процессом."
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Click Continue to download and flash the firmware."
+msgstr "Нажмите «Продолжить», чтобы скачать и записать прошивку."
+
+msgid "Click Continue to flash the firmware."
+msgstr "Нажмите «Продолжить», чтобы записать прошивку."
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Dismiss"
+msgstr "Закрыть"
+
+msgid "Download Firmware…"
+msgstr "Скачать прошивку…"
+
+msgid "Download and flash Zigbee firmware?"
+msgstr "Скачать и записать прошивку Zigbee?"
+
+msgid "Downloading and flashing…"
+msgstr "Скачивание и запись прошивки…"
+
+msgid "Enter a valid HTTP or HTTPS firmware URL."
+msgstr "Введите корректную ссылку на прошивку (HTTP или HTTPS)."
+
+msgid "Firmware"
+msgstr "Прошивка"
+
+msgid "Firmware uploaded."
+msgstr "Прошивка записана."
+
+msgid "Flash Zigbee firmware?"
+msgstr "Записать прошивку Zigbee?"
+
+msgid "Flash request failed (HTTP %d)."
+msgstr "Ошибка запроса на запись прошивки (HTTP %d)."
+
+msgid "Flash the nRF52840 Zigbee chip"
+msgstr "Прошивка чипа Zigbee nRF52840"
+
+msgid "Flashing failed (exit code %d)."
+msgstr "Не удалось записать прошивку (код ошибки %d)."
+
+msgid "Flashing…"
+msgstr "Прошивка…"
+
+msgid "From URL"
+msgstr "По ссылке"
+
+msgid "From file"
+msgstr "Из файла"
+
+msgid "Invalid response from smptools."
+msgstr "Некорректный ответ от smptools."
+
+msgid "MD5"
+msgstr "MD5"
+
+msgid "SHA256"
+msgstr "SHA256"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Specify either a firmware file or a URL."
+msgstr "Укажите один источник прошивки — файл или ссылку."
+
+msgid "The firmware file is empty, incomplete, or unreadable."
+msgstr "Файл прошивки пуст, загружен не полностью или не читается."
+
+msgid "Unable to capture command output."
+msgstr "Не удалось получить вывод команды."
+
+msgid "Unable to download the firmware."
+msgstr "Не удалось скачать прошивку."
+
+msgid "Unable to get the result."
+msgstr "Не удалось получить результат."
+
+msgid "Unable to open a temporary firmware file."
+msgstr "Не удалось открыть временный файл прошивки."
+
+msgid "Upload Firmware…"
+msgstr "Загрузить прошивку…"
+
+msgid "Use firmware compatible with the installed Zigbee module."
+msgstr "Используйте прошивку, совместимую с установленным модулем Zigbee."
+
+msgid "Verify that the uploaded firmware's size and checksums match those of the original file."
+msgstr "Сверьте размер и контрольные суммы загруженной прошивки с исходным файлом."
+
+msgid "Zigbee Tools"
+msgstr "Инструменты Zigbee"
+
+msgid "Zigbee firmware"
+msgstr "Прошивка Zigbee"
+
+msgid "[Output truncated]"
+msgstr "[Вывод сокращён]"
+
+msgid "nRF52840 Zigbee utility"
+msgstr "Утилита для Zigbee-чипа nRF52840"
