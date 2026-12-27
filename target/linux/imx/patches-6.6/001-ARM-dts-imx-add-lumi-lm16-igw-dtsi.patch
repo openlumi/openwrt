@@ -6,7 +6,7 @@ Signed-off-by: Igor Listopad <dev@listopad.email>
 
 --- /dev/null
 +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-lumi-lm16-igw.dtsi
-@@ -0,0 +1,320 @@
+@@ -0,0 +1,319 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 +
 +/dts-v1/;
@@ -158,7 +158,6 @@ Signed-off-by: Igor Listopad <dev@listopad.email>
 +			MX6UL_PAD_NAND_WP_B__RAWNAND_WP_B	0xb0b1
 +			MX6UL_PAD_NAND_READY_B__RAWNAND_READY_B	0xb000
 +			MX6UL_PAD_NAND_CE0_B__RAWNAND_CE0_B	0xb0b1
-+			MX6UL_PAD_NAND_CE1_B__RAWNAND_CE1_B	0xb0b1
 +			MX6UL_PAD_NAND_RE_B__RAWNAND_RE_B	0xb0b1
 +			MX6UL_PAD_NAND_WE_B__RAWNAND_WE_B	0xb0b1
 +			MX6UL_PAD_NAND_DATA00__RAWNAND_DATA00	0xb0b1
