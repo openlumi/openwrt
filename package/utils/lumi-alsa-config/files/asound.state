@@ -2,52 +2,34 @@ state.tfa9882audio {
 	control.1 {
 		iface MIXER
 		name AlertVol
-		value.0 82
-		value.1 82
+		value 80
 		comment {
-			access 'read write user'
+			access user
 			type INTEGER
-			count 2
 			range '0 - 255'
 			tlv '0000000100000008ffffec1400000014'
-			dbmin -5100
-			dbmax 0
-			dbvalue.0 -3460
-			dbvalue.1 -3460
 		}
 	}
 	control.2 {
 		iface MIXER
 		name Master
-		value.0 39
-		value.1 39
+		value 40
 		comment {
-			access 'read write user'
+			access user
 			type INTEGER
-			count 2
 			range '0 - 255'
 			tlv '0000000100000008ffffec1400000014'
-			dbmin -5100
-			dbmax 0
-			dbvalue.0 -4320
-			dbvalue.1 -4320
 		}
 	}
 	control.3 {
 		iface MIXER
 		name SnapVol
-		value.0 129
-		value.1 129
+		value 130
 		comment {
-			access 'read write user'
+			access user
 			type INTEGER
-			count 2
 			range '0 - 255'
 			tlv '0000000100000008ffffec1400000014'
-			dbmin -5100
-			dbmax 0
-			dbvalue.0 -2520
-			dbvalue.1 -2520
 		}
 	}
 }
